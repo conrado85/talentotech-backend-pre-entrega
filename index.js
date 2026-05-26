@@ -39,7 +39,7 @@ async function ejecutarComando() {
                 return console.log("error: Faltan datos para la creacioin del producto.");
             }
 
-            console.log(" creando nuevo producto");
+           // console.log(" creando nuevo producto");
             
             // Para hacer un POST, fetch necesita un objeto de configuración
             
@@ -49,14 +49,14 @@ async function ejecutarComando() {
                 body: JSON.stringify({
                     title: title,
                     price: Number(price), // convertir el precio a número
-                    description: 'Descripción por defecto',
                     category: category
                 })
             });
                     
+                    
 
             const data = await response.json();
-            console.log(` producto creado con éxito. ID asignado: ${data.id}`);
+            console.log(data);
         }
 
        // el caso de eliminar un producto, para esto necesito pasar el id del producto por consola
