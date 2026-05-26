@@ -18,11 +18,20 @@ async function ejecutarComando() {
             console.log(data);
         }
         
-        console.error(error);
-      }
-      catch (error) {
-        console.error("Error al ejecutar el comando:", error);
-       }
+        // cosultamos el producto por id
+       
+        else if (metodo === 'GET' && ruta && ruta.startsWith('products/')) {
+            console.log(`buscando el producto`);
+            const response = await fetch(`${API_URL}/${ruta}`);           
+            const data = await response.json();
+            console.log(data);
+        }
+
+        
+
+    } catch (error) {
+        console.error("hubo un error al conectar con la API:", error.message);
+    }
 }
 
 // ejecutamos la función principal
