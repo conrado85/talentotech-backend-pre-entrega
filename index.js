@@ -21,6 +21,7 @@ async function ejecutarComando() {
         // cosultamos el producto por id
        
         else if (metodo === 'GET' && ruta && ruta.startsWith('products/')) {
+           //.startsWith() es un método de los Strings (textos) que verifica si el texto comienza con la cadena especificada, en este caso 'products/'. Esto nos ayuda a asegurarnos de que la ruta es del tipo 'products/{id}' antes de intentar hacer la consulta.
             console.log(`buscando el producto`);
             const response = await fetch(`${API_URL}/${ruta}`);           
             const data = await response.json();
